@@ -5,6 +5,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Redline Legends</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="Redline Legends é um jogo de corrida 3D em português com um superesportivo vermelho. O jogador corre contra adversários em rodovia, circuito, montanha e cidade noturna, faz drift, melhora o carro e desbloqueia pistas. Tem também um mundo aberto para dirigir e andar a pé, com cidade, casas, lojas e autódromo. Funciona no celular e no computador.">
 <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;1,800&display=swap" rel="stylesheet">
 <style>
@@ -70,8 +74,8 @@ nav button:first-child{grid-column:1/-1;font-size:19px;padding:12px;text-align:c
 <div id="dash"><div id="spd">0</div><div>km/h</div><b id="gear">1</b><div id="rpm"><i></i></div><div id="nit"><i></i></div></div>
 <div id="pad"><div class="row"><button data-k="l">◀</button><button data-k="r">▶</button><button data-k="dn" class="mg">M−</button><button data-k="up" class="mg">M+</button></div>
 <div class="row"><button data-k="n">Nitro</button><button data-k="h">Drift</button><button data-k="b">Freio</button><button data-k="g">Acelerar</button></div></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 // sala online sem servidor próprio: o primeiro a entrar vira anfitrião e repassa as posições
 const peerLobby={join(name){return new Promise((ok,fail)=>{const hid='redline-legends-'+name;let p,mine={},all={},conns=[],host=false,cb=null,err=null,timer,done=false;
@@ -1086,4 +1090,5 @@ sun.position.copy(car.position).add(V(20,30,12));sun.target.position.copy(car.po
 if(rain){rain.position.copy(cam.position);rain.position.y-=(now*.03)%12}
 ren.render(scene,cam);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
